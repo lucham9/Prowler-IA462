@@ -1,0 +1,2 @@
+TIMESTAMP,CHECK_ID,STATUS,SEVERITY,REGION,RESOURCE,STATUS_EXTENDED
+2026-12-16 06:45:53.024463,ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22,FAIL,high,us-east-2,demo security group (identifier redacted),SSH port 22 is allowed from the Internet.

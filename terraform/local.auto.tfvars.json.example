@@ -1,0 +1,4 @@
+{
+  "expected_account_id": "YOUR_ACCOUNT_ID",
+  "trusted_principal_arn": "arn:aws:iam::YOUR_ACCOUNT_ID:user/YOUR_PROJECT_USER"
+}

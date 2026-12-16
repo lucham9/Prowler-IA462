@@ -1,0 +1,87 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadNetworkMetadata",
+      "Effect": "Allow",
+      "Action": "ec2:Describe*",
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:RequestedRegion": "us-east-2"}}
+    },
+    {
+      "Sid": "CreateTaggedVPC",
+      "Effect": "Allow",
+      "Action": "ec2:CreateVpc",
+      "Resource": "arn:aws:ec2:us-east-2:ACCOUNT_ID:vpc/*",
+      "Condition": {"StringEquals": {"aws:RequestTag/Project": "ia462-prowler"}}
+    },
+    {
+      "Sid": "CreateTaggedGroup",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/*",
+      "Condition": {"StringEquals": {"aws:RequestTag/Project": "ia462-prowler"}}
+    },
+    {
+      "Sid": "GroupOnlyInProjectVPC",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:us-east-2:ACCOUNT_ID:vpc/*",
+      "Condition": {"StringEquals": {"aws:ResourceTag/Project": "ia462-prowler"}}
+    },
+    {
+      "Sid": "ManageProjectNetwork",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DeleteVpc", "ec2:ModifyVpcAttribute", "ec2:DeleteSecurityGroup",
+        "ec2:AuthorizeSecurityGroupIngress", "ec2:RevokeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress", "ec2:RevokeSecurityGroupEgress",
+        "ec2:CreateTags", "ec2:DeleteTags"
+      ],
+      "Resource": [
+        "arn:aws:ec2:us-east-2:ACCOUNT_ID:vpc/*",
+        "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/*",
+        "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group-rule/*"
+      ],
+      "Condition": {"StringEquals": {"aws:ResourceTag/Project": "ia462-prowler"}}
+    },
+    {
+      "Sid": "TagNetworkResourcesAtCreation",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": [
+        "arn:aws:ec2:us-east-2:ACCOUNT_ID:vpc/*",
+        "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group/*",
+        "arn:aws:ec2:us-east-2:ACCOUNT_ID:security-group-rule/*"
+      ],
+      "Condition": {"StringEquals": {
+        "ec2:CreateAction": ["CreateVpc", "CreateSecurityGroup", "AuthorizeSecurityGroupIngress"],
+        "aws:RequestTag/Project": "ia462-prowler"
+      }}
+    },
+    {
+      "Sid": "CreateOnlyBoundedScannerRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/ia462-prowler-scan",
+      "Condition": {"ArnEquals": {"iam:PermissionsBoundary": "arn:aws:iam::ACCOUNT_ID:policy/ia462-prowler-scan-boundary"}}
+    },
+    {
+      "Sid": "ManageOnlyScannerRole",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole", "iam:UpdateRole", "iam:UpdateAssumeRolePolicy", "iam:DeleteRole",
+        "iam:TagRole", "iam:UntagRole", "iam:PutRolePolicy", "iam:GetRolePolicy",
+        "iam:DeleteRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies",
+        "iam:ListInstanceProfilesForRole", "sts:AssumeRole"
+      ],
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/ia462-prowler-scan"
+    },
+    {
+      "Sid": "InspectOwnIdentity",
+      "Effect": "Allow",
+      "Action": "sts:GetCallerIdentity",
+      "Resource": "*"
+    }
+  ]
+}

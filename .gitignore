@@ -1,0 +1,15 @@
+Tools/
+.local/
+**/.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+*.tfvars.json
+.env*
+__pycache__/
+*.pem
+*.key
+evidence/manual/
+.aws/
+crash.log
+crash.*.log
